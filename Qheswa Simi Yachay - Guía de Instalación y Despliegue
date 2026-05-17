@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qheswa Simi Yachay - Guía de Instalación y Despliegue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        nav {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8B4513;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: #f0e6d2;
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        section h2 {
+            font-family: 'Merriweather', serif;
+            color: #8B4513;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #D2691E;
+            padding-bottom: 0.5rem;
+        }
+
+        section h3 {
+            color: #D2691E;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .step {
+            background: #f9f6f0;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid #D2691E;
+            border-radius: 4px;
+        }
+
+        .step strong {
+            color: #8B4513;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            border-left: 4px solid #D2691E;
+        }
+
+        .code-block code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-button {
+            background: #f5f5f5;
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #8B4513;
+            border-bottom-color: #D2691E;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        table th {
+            background: #8B4513;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background: #f9f6f0;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .feature-card {
+            background: #f9f6f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #D2691E;
+        }
+
+        .feature-card h4 {
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+        }
+
+        ul {
+            margin-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                display: block;
+                text-align: center;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                border-bottom: none;
+                border-left: 3px solid transparent;
+            }
+
+            .tab-button.active {
+                border-left-color: #D2691E;
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Qheswa Simi Yachay</h1>
+        <p>Plataforma Interactiva de Práctica de Quechua Cusqueño</p>
+        <p style="font-size: 0.9rem; margin-top: 1rem;">Guía Completa de Instalación y Despliegue</p>
+    </header>
+
+    <div class="container">
+        <nav>
+            <a href="#requisitos">Requisitos</a>
+            <a href="#descarga">Descarga</a>
+            <a href="#instalacion">Instalación</a>
+            <a href="#build">Build</a>
+            <a href="#despliegue">Despliegue</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+
+        <!-- Requisitos -->
+        <section id="requisitos">
+            <h2>📋 Requisitos Previos</h2>
+            <p>Antes de comenzar, asegúrate de tener instalados los siguientes programas:</p>
+
+            <h3>Software Necesario</h3>
+            <table>
+                <tr>
+                    <th>Software</th>
+                    <th>Versión Mínima</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td>Node.js</td>
+                    <td>18.0.0+</td>
+                    <td>Runtime de JavaScript</td>
+                </tr>
+                <tr>
+                    <td>pnpm</td>
+                    <td>8.0.0+</td>
+                    <td>Gestor de paquetes</td>
+                </tr>
+                <tr>
+                    <td>Git (opcional)</td>
+                    <td>2.0.0+</td>
+                    <td>Control de versiones</td>
+                </tr>
+            </table>
+
+            <h3>Verificar Instalación</h3>
+            <p>Abre tu terminal (CMD en Windows, Terminal en Mac/Linux) y ejecuta:</p>
+            <div class="code-block">
+<code>node --version
+npm --version
+pnpm --version</code>
+            </div>
+
+            <div class="success">
+                <strong>✓ Si ves números de versión, estás listo para continuar.</strong>
+            </div>
+        </section>
+
+        <!-- Descarga -->
+        <section id="descarga">
+            <h2>⬇️ Descarga de la Aplicación</h2>
+
+            <h3>Opción 1: Desde Manus (Recomendado)</h3>
+            <div class="step">
+                <strong>Paso 1:</strong> Accede a tu proyecto en Manus
+            </div>
+            <div class="step">
+                <strong>Paso 2:</strong> Haz clic en el menú "⋯" (tres puntos) en la esquina superior derecha
+            </div>
+            <div class="step">
+                <strong>Paso 3:</strong> Selecciona "Download as ZIP"
+            </div>
+            <div class="step">
+                <strong>Paso 4:</strong> Descomprime el archivo ZIP en tu computadora
+            </div>
+
+            <h3>Opción 2: Desde GitHub (Si está disponible)</h3>
+            <div class="code-block">
+<code>git clone https://github.com/tu-usuario/quechua-practice-app.git
+cd quechua-practice-app</code>
+            </div>
+
+            <div class="info">
+                <strong>ℹ️ Nota:</strong> Asegúrate de que la carpeta contiene los archivos <code>package.json</code> y <code>pnpm-lock.yaml</code>
+            </div>
+        </section>
+
+        <!-- Instalación -->
+        <section id="instalacion">
+            <h2>🔧 Instalación de Dependencias</h2>
+
+            <h3>Pasos Generales</h3>
+            <div class="step">
+                <strong>Paso 1:</strong> Abre tu terminal/CMD
+            </div>
+            <div class="step">
+                <strong>Paso 2:</strong> Navega a la carpeta del proyecto
+            </div>
+            <div class="step">
+                <strong>Paso 3:</strong> Instala las dependencias
+            </div>
+
+            <h3>Por Sistema Operativo</h3>
+
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab(event, 'windows')">Windows</button>
+                <button class="tab-button" onclick="switchTab(event, 'mac')">Mac</button>
+                <button class="tab-button" onclick="switchTab(event, 'linux')">Linux</button>
+            </div>
+
+            <div id="windows" class="tab-content active">
+                <h4>Windows (CMD o PowerShell)</h4>
+                <div class="code-block">
+<code>REM 1. Abre el CMD o PowerShell
+REM 2. Navega a la carpeta (ejemplo):
+cd C:\Users\TuUsuario\Downloads\quechua-practice-app
+
+REM 3. Instala pnpm globalmente (si no lo tienes):
+npm install -g pnpm
+
+REM 4. Instala las dependencias:
+pnpm install</code>
+                </div>
+                <div class="success">
+                    <strong>✓ Espera a que termine la instalación. Verás un mensaje de éxito.</strong>
+                </div>
+            </div>
+
+            <div id="mac" class="tab-content">
+                <h4>Mac (Terminal)</h4>
+                <div class="code-block">
+<code># 1. Abre Terminal
+# 2. Navega a la carpeta (ejemplo):
+cd ~/Downloads/quechua-practice-app
+
+# 3. Instala pnpm globalmente (si no lo tienes):
+npm install -g pnpm
+
+# 4. Instala las dependencias:
+pnpm install</code>
+                </div>
+                <div class="success">
+                    <strong>✓ Espera a que termine la instalación.</strong>
+                </div>
+            </div>
+
+            <div id="linux" class="tab-content">
+                <h4>Linux (Terminal)</h4>
+                <div class="code-block">
+<code># 1. Abre Terminal
+# 2. Navega a la carpeta (ejemplo):
+cd ~/Downloads/quechua-practice-app
+
+# 3. Instala pnpm globalmente (si no lo tienes):
+npm install -g pnpm
+
+# 4. Instala las dependencias:
+pnpm install</code>
+                </div>
+                <div class="success">
+                    <strong>✓ Espera a que termine la instalación.</strong>
+                </div>
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Importante:</strong> No cierres la terminal durante la instalación. Puede tomar 2-5 minutos.
+            </div>
+        </section>
+
+        <!-- Build -->
+        <section id="build">
+            <h2>🏗️ Generar Archivos para Producción</h2>
+
+            <h3>¿Qué es el Build?</h3>
+            <p>El comando <code>build</code> optimiza y compila tu aplicación para que funcione rápidamente en producción. Genera una carpeta <code>dist/</code> con todos los archivos necesarios.</p>
+
+            <h3>Ejecutar el Build</h3>
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab(event, 'build-windows')">Windows</button>
+                <button class="tab-button" onclick="switchTab(event, 'build-mac')">Mac/Linux</button>
+            </div>
+
+            <div id="build-windows" class="tab-content active">
+                <div class="code-block">
+<code>REM En la misma terminal, en la carpeta del proyecto:
+pnpm build</code>
+                </div>
+            </div>
+
+            <div id="build-mac" class="tab-content">
+                <div class="code-block">
+<code># En la misma terminal, en la carpeta del proyecto:
+pnpm build</code>
+                </div>
+            </div>
+
+            <h3>¿Qué Sucede?</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>1. Compilación</h4>
+                    <p>Se compila el código React a JavaScript optimizado</p>
+                </div>
+                <div class="feature-card">
+                    <h4>2. Minificación</h4>
+                    <p>Se reduce el tamaño de los archivos</p>
+                </div>
+                <div class="feature-card">
+                    <h4>3. Carpeta dist/</h4>
+                    <p>Se crea la carpeta con archivos listos para producción</p>
+                </div>
+            </div>
+
+            <div class="success">
+                <strong>✓ Cuando termine, verás un mensaje "build success" y una carpeta <code>dist/</code> en tu proyecto.</strong>
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Nota:</strong> El proceso puede tomar 1-3 minutos. No interrumpas la terminal.
+            </div>
+        </section>
+
+        <!-- Despliegue -->
+        <section id="despliegue">
+            <h2>🚀 Despliegue en Servidor</h2>
+
+            <h3>Opción 1: Servidor Web Local (Apache/Nginx)</h3>
+            <div class="step">
+                <strong>Paso 1:</strong> Localiza la carpeta <code>dist/</code> generada después del build
+            </div>
+            <div class="step">
+                <strong>Paso 2:</strong> Copia TODOS los archivos de <code>dist/</code>
+            </div>
+            <div class="step">
+                <strong>Paso 3:</strong> Pégalos en la carpeta raíz de tu servidor web:
+                <ul style="margin-top: 0.5rem;">
+                    <li><strong>Apache:</strong> <code>C:\xampp\htdocs\</code> (Windows) o <code>/var/www/html/</code> (Linux)</li>
+                    <li><strong>Nginx:</strong> <code>/usr/share/nginx/html/</code></li>
+                </ul>
+            </div>
+            <div class="step">
+                <strong>Paso 4:</strong> Accede a tu aplicación en <code>http://localhost</code> o <code>http://tu-dominio.com</code>
+            </div>
+
+            <h3>Opción 2: Hosting en la Nube</h3>
+            <table>
+                <tr>
+                    <th>Plataforma</th>
+                    <th>Pasos</th>
+                    <th>Costo</th>
+                </tr>
+                <tr>
+                    <td><strong>Vercel</strong></td>
+                    <td>1. Conecta tu GitHub<br>2. Selecciona el repositorio<br>3. Deploy automático</td>
+                    <td>Gratis (con límites)</td>
+                </tr>
+                <tr>
+                    <td><strong>Netlify</strong></td>
+                    <td>1. Sube la carpeta dist/<br>2. Configura el dominio<br>3. Deploy en segundos</td>
+                    <td>Gratis (con límites)</td>
+                </tr>
+                <tr>
+                    <td><strong>GitHub Pages</strong></td>
+                    <td>1. Sube a GitHub<br>2. Activa GitHub Pages<br>3. Accede en github.io</td>
+                    <td>Gratis</td>
+                </tr>
+            </table>
+
+            <h3>Opción 3: cPanel (Hosting Compartido)</h3>
+            <div class="step">
+                <strong>Paso 1:</strong> Accede a tu cPanel
+            </div>
+            <div class="step">
+                <strong>Paso 2:</strong> Abre el Administrador de Archivos
+            </div>
+            <div class="step">
+                <strong>Paso 3:</strong> Navega a la carpeta <code>public_html</code>
+            </div>
+            <div class="step">
+                <strong>Paso 4:</strong> Sube todos los archivos de <code>dist/</code>
+            </div>
+            <div class="step">
+                <strong>Paso 5:</strong> Accede a tu dominio en el navegador
+            </div>
+
+            <div class="success">
+                <strong>✓ ¡Tu aplicación está en línea!</strong>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <h2>❓ Preguntas Frecuentes</h2>
+
+            <h3>¿Qué es pnpm?</h3>
+            <p>pnpm es un gestor de paquetes más rápido y eficiente que npm. Instala las librerías que necesita tu aplicación.</p>
+
+            <h3>¿Por qué necesito hacer "build"?</h3>
+            <p>El build optimiza tu código para que funcione rápidamente en producción. Sin él, la aplicación sería lenta.</p>
+
+            <h3>¿Qué contiene la carpeta dist/?</h3>
+            <p>Contiene todos los archivos compilados y optimizados necesarios para que funcione tu aplicación en un servidor web.</p>
+
+            <h3>¿Puedo editar archivos después de hacer build?</h3>
+            <p>Sí, pero debes hacer build nuevamente para que los cambios se reflejen en la carpeta dist/.</p>
+
+            <h3>¿Necesito Node.js en el servidor?</h3>
+            <p>No. Una vez hecho el build, solo necesitas un servidor web estático (Apache, Nginx, etc.).</p>
+
+            <h3>¿Cómo actualizo la aplicación?</h3>
+            <p>Realiza los cambios en el código, ejecuta <code>pnpm build</code> nuevamente, y sube los archivos de dist/ a tu servidor.</p>
+
+            <h3>¿Dónde se guardan los datos de los usuarios?</h3>
+            <p>Los datos se guardan en el navegador del usuario (localStorage). Si necesitas guardar en un servidor, debes agregar un backend.</p>
+
+            <h3>¿Puedo usar esta aplicación sin internet?</h3>
+            <p>Sí, una vez descargada y desplegada en tu servidor local, funciona completamente sin conexión a internet.</p>
+
+            <h3>¿Qué hago si me aparece un error durante la instalación?</h3>
+            <p>Verifica que tengas Node.js instalado correctamente. Si persiste el error, intenta eliminar la carpeta <code>node_modules</code> y ejecuta <code>pnpm install</code> nuevamente.</p>
+
+            <h3>¿Puedo usar npm en lugar de pnpm?</h3>
+            <p>Sí, pero pnpm es más rápido y eficiente. Si prefieres npm, reemplaza <code>pnpm install</code> con <code>npm install</code> y <code>pnpm build</code> con <code>npm run build</code>.</p>
+        </section>
+
+        <!-- Soporte -->
+        <section>
+            <h2>📞 Soporte y Recursos</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>Documentación Oficial</h4>
+                    <p>Visita la documentación de React y Vite para más información técnica.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Comunidad</h4>
+                    <p>Únete a comunidades de desarrollo web para obtener ayuda.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Contacto</h4>
+                    <p>Si tienes preguntas específicas sobre la aplicación, contacta al desarrollador.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Qheswa Simi Yachay - Plataforma de Práctica de Quechua Cusqueño</p>
+        <p>Diseñado con respeto por la lengua quechua cusqueña</p>
+    </footer>
+
+    <script>
+        function switchTab(evt, tabName) {
+            // Ocultar todos los tabs
+            const tabs = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+
+            // Desactivar todos los botones
+            const buttons = document.getElementsByClassName('tab-button');
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+
+            // Mostrar el tab seleccionado y activar el botón
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

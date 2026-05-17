@@ -1,0 +1,23 @@
+Hallazgos clave de los materiales de Quechua Cusqueño:
+
+1. MANUAL.pdf (UNSAAC):
+   - Estructura gramatical: Sujeto + Complemento/Objeto + Verbo.
+   - Pronombres personales: Noqa (yo), Qan (tú), Pay (él/ella), Noqanchis (nosotros incl.), Noqayku (nosotros excl.), Qankuna (ustedes), Paykuna (ellos/ellas).
+   - Sufijos posesivos: -y, -yki, -n, -nchis, -yku, -ykichis, -nku.
+   - Conjugación Presente Simple: -ni, -nki, -n, -nchis, -yku, -ykichis, -nku.
+   - Conjugación Pasado Simple: -rqa + terminaciones personales (-rqani, -rqanki, etc.).
+   - Conjugación Futuro Simple: -saq, -nki, -nqa, -sunchis, -saqku, -nkichis, -nqaku.
+   - Sufijo de objeto directo: -ta.
+   - Sufijo validador/enfático: -mi / -n.
+   - Verbos comunes: llank'ay (trabajar), mikhuy (comer), upyay (beber), puriy (caminar), rimay (hablar).
+
+2. document.pdf (UNSAAC - Iuk T'aqa):
+   - Características: Onomatopéyico, polisintético (aglutinante).
+   - Ejemplo de aglutinación: Uyariy (escuchar) -> Uyariway (escúchame) -> Uyariykuywayraq (escúchame por favor todavía).
+   - Vocabulario de saludos: Allinllachu (¿estás bien?), Allin punchay (buenos días), Tupananchiskama (hasta que nos volvamos a encontrar).
+
+3. yachaykuna-aprendamos.pdf:
+   - Material visual con diálogos básicos y vocabulario cotidiano.
+   - Refuerza saludos y despedidas.
+
+Estos elementos serán la base para diseñar los ejercicios progresivos.
